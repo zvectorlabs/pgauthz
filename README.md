@@ -6,6 +6,18 @@
 
 pgauthz brings Google [Zanzibar](https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/)-style authorization directly into PostgreSQL, enabling fine-grained access control with relationship-based permissions. Built as a native PostgreSQL extension, it provides high-performance authorization checks with built-in caching, observability, and structured error handling.
 
+## Why pgauthz in an Agentic World
+
+As AI agents autonomously browse, write, execute, and transact on behalf of users, authorization becomes the critical control plane. Traditional role-based access control wasn't designed for a world where thousands of agents act concurrently, each with different scopes, on behalf of different principals, across shared resources. pgauthz addresses this head-on:
+
+- **Agent-to-resource permissions** — Model exactly what each agent (or tool) can access. An agent acting on behalf of Alice should inherit Alice's permissions, not a blanket service account.
+- **Dynamic, context-aware checks** — Conditions like time windows, IP allowlists, or session metadata let you enforce runtime constraints on agent actions (e.g., "this agent can only write during business hours").
+- **Composable delegation chains** — Zanzibar's relationship model naturally represents delegation: User → Agent → Tool → Resource. Permission flows through the graph, and revocation propagates instantly.
+- **Sub-millisecond decisions at the data layer** — Agents move fast. Authorization checks that round-trip to an external service add latency and failure modes. pgauthz runs inside PostgreSQL, right next to your data, keeping authorization on the hot path without the network hop.
+- **Audit-ready by design** — Every relation and policy change is tracked. When an agent takes an action, you can answer *why* it was allowed — essential for compliance and debugging in autonomous systems.
+
+If your stack already uses PostgreSQL, pgauthz gives you Zanzibar-grade authorization without bolting on another service — one fewer moving part for your agents to depend on.
+
 ## Key Features
 
 - **[Zanzibar](https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/)-Style Authorization** - Relationship-based access control with computed permissions
